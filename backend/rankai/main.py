@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from rankai.config import get_settings
 from rankai.database import init_db
-from rankai.routers import health, analysis, reports
+from rankai.routers import health, analysis, reports, content, backlinks
 from rankai.services.cache import cleanup_expired
 from rankai.database import AsyncSessionLocal
 
@@ -58,6 +58,8 @@ app.add_middleware(
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(analysis.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")
+app.include_router(content.router, prefix="/api/v1")
+app.include_router(backlinks.router, prefix="/api/v1")
 
 
 @app.get("/")
